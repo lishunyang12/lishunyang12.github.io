@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141619">
+  <title>MAGI‑2 Preview · 视频质量对比</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="results.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast"><span class="brand"><i class="brandmark" aria-hidden="true"></i> MAGI‑2 <small>PREVIEW</small></span><a href="#metrics">实验指标</a></div></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>视频质量对比</h1><p>同一提示词、同一随机种子，同步查看不同 MoE 路由策略的生成结果。</p></div><div class="hardware"><b>4 × B200</b><span>30 步采样 · 540p 配置</span></div></div>
+    <div class="tabs" id="scenes" role="group" aria-label="选择测试场景"><button data-scene="bird" aria-pressed="true">蜂鸟与花</button><button data-scene="violin" aria-pressed="false">雨中小提琴</button></div>
+    <section aria-label="同步比较" class="viewer">
+      <div class="sectionbar"><div><p id="prompt" lang="en"></p><div id="metadata" class="metadata"></div></div><div class="layout-options" role="group" aria-label="播放布局"><button data-layout="pair" aria-pressed="true">双路对照</button><button data-layout="all" aria-pressed="false">四路总览</button></div></div>
+      <div id="cards" class="cards"></div>
+      <div class="transport">
+        <div class="buttons"><button id="play" class="play" disabled>播放</button><button id="back" title="上一帧" aria-label="上一帧">❮</button><button id="forward" title="下一帧" aria-label="下一帧">❯</button></div>
+        <label class="timeline"><span class="sr">同步时间轴</span><input id="timeline" type="range" min="0" max="124" step="1" value="0"></label>
+        <output id="time">0.00 / 10.00 s</output>
+        <div class="audio"><label for="audio">音轨</label><select id="audio"><option value="">静音</option></select></div>
+      </div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section id="metrics">
+      <div class="metrichead"><h2>同场景指标</h2><span>以原版 Top‑6 输出为参照</span></div>
+      <div class="tablepan"><table><thead><tr><th>路由策略</th><th>视频 SSIM ↑</th><th>视频 PSNR ↑</th><th>音频 SNR ↑</th><th>采样耗时</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="note">SSIM 和 PSNR 衡量与原版画面的接近程度，SNR 衡量与原版音轨的接近程度。每种设置计时一次，采样耗时仅覆盖去噪循环。三种改法覆盖 36 个 MoE 层中的 3 层，每个目标层、每张卡的 tile 数相同。</p>
+    </section>
+  </main>
+  <template id="card-template"><article class="card"><div class="cardbar"><span class="cardname"></span><span class="cardtools"></span></div><div class="screen"><video preload="metadata" playsinline muted></video></div></article></template>
+</body>
+</html>
