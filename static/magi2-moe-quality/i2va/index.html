@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131517">
+  <title>I2VA 首帧生成对照 · MAGI‑2 Preview</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="i2va.css">
+</head>
+<body>
+  <header><div class="wrap mast">
+    <span class="brand"><i class="brandmark" aria-hidden="true"></i> MAGI‑2 <small>PREVIEW</small></span>
+    <nav aria-label="实验导航"><a href="../">MoE 质量实验</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>同一张首帧，接下来十秒</h1>
+        <p>I2VA 根据一张图像和一句提示词生成视频与声音。每个场景固定随机种子，比较原版与三层专家中间维压缩后的输出。</p>
+      </div>
+      <div class="hardware"><b>4 × B200</b><span>448 × 256 · 125 帧 · 30 步</span></div>
+    </div>
+    <p class="guide">从左到右为输入首帧、原版、压缩版。同屏视频默认播放原版音轨，单独打开任一版本可听对应的声音。</p>
+    <section id="conga" aria-labelledby="conga-title">
+      <div class="scene-heading"><h2 id="conga-title">康加鼓手</h2><span>种子 6500 · SSIM 0.941</span></div>
+      <video controls playsinline preload="none" width="1344" height="292" src="conga-pair.mp4" poster="conga-poster.jpg" aria-label="康加鼓手，首帧、原版与压缩版并排播放"></video>
+      <p class="observation">到第 5 秒，两版的姿态和鼓的位置仍然接近。看最后一帧，画面左侧那只手在原版里还抬着，在压缩版里已经落下。</p>
+      <div class="links"><a href="conga-original.mp4">原版视频与原声</a><a href="conga-compressed.mp4">压缩版视频与原声</a><a href="conga-frames.jpg">查看三组关键帧</a></div>
+    </section>
+    <section id="train" aria-labelledby="train-title">
+      <div class="scene-heading"><h2 id="train-title">行驶的列车</h2><span>种子 6501 · SSIM 0.530</span></div>
+      <video controls playsinline preload="none" width="1344" height="292" src="train-pair.mp4" poster="train-poster.jpg" aria-label="行驶的列车，首帧、原版与压缩版并排播放"></video>
+      <p class="observation">同一条林荫道之后，两版都生成了列车。暂停在第 5 秒，可以比较红色车厢的大小、车窗位置和后方露出的车厢。</p>
+      <div class="links"><a href="train-original.mp4">原版视频与原声</a><a href="train-compressed.mp4">压缩版视频与原声</a><a href="train-frames.jpg">查看三组关键帧</a></div>
+    </section>
+    <section aria-labelledby="method-title">
+      <h2 id="method-title">三层静态压缩能复现原版吗？</h2>
+      <p>鼓手的动作只有细微差异，列车的画面在前两秒就明显分开了。固定首帧后，这种压缩在两个场景中的保真度仍相差很大。</p>
+      <div class="tablepan"><table>
+        <caption>与同种子原版相比的逐帧平均 SSIM，越接近 1 表示对应画面越相似。</caption>
+        <thead><tr><th scope="col">场景</th><th scope="col">前 2 秒</th><th scope="col">后 2 秒</th><th scope="col">全 10 秒</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">康加鼓手</th><td>0.954</td><td>0.938</td><td>0.941</td></tr>
+          <tr><th scope="row">行驶的列车</th><td>0.463</td><td>0.538</td><td>0.530</td></tr>
+        </tbody>
+      </table></div>
+      <p>MAGI‑2 Preview 的 36 个 MoE 层中，仅第 2、19、37 层做了压缩。按独立校准数据为每个专家固定选出 256 / 1280 个中间通道，再拟合 FC2。两版每个 head 均选择 Top‑6 专家。每个场景使用一张 VGGSound 视频首帧和一个种子，生成 10 秒有声视频。</p>
+      <p class="links"><a href="results.json">查看实验数据和提示词</a></p>
+    </section>
+  </main>
+</body>
+</html>

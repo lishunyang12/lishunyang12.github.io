@@ -1,0 +1,88 @@
+{
+  "clip00": {
+    "prompt": "A musician plays conga drums with both hands.",
+    "seed": 6500,
+    "input_sha256": "08a2fadaf347fd4c833ff5a897de3888fe9a141db17c52514d09c812b0e718d9",
+    "dense": {
+      "frames": 125,
+      "seconds": 10.0,
+      "audio_rms": 0.021676043077774564,
+      "moe_calls": 1080,
+      "modified": 0,
+      "expert_width": 1280,
+      "reference_latent_shape": [
+        1,
+        1,
+        48,
+        1,
+        16,
+        28
+      ]
+    },
+    "sparse": {
+      "frames": 125,
+      "seconds": 10.0,
+      "audio_rms": 0.021137078259525367,
+      "moe_calls": 1080,
+      "modified": 90,
+      "expert_width": 256,
+      "reference_latent_shape": [
+        1,
+        1,
+        48,
+        1,
+        16,
+        28
+      ]
+    },
+    "dense_vs_sparse": {
+      "ssim": 0.940832,
+      "ssim_seconds_0_to_2": 0.95373084,
+      "ssim_seconds_8_to_10": 0.9384475999999999,
+      "psnr": 30.446804
+    }
+  },
+  "clip01": {
+    "prompt": "A railroad train moves along the tracks.",
+    "seed": 6501,
+    "input_sha256": "d2758ddf06f2fc22c11da12653d1908c66513c9719aaab4109d2a06c8e3094e5",
+    "dense": {
+      "frames": 125,
+      "seconds": 10.0,
+      "audio_rms": 0.03087091393354163,
+      "moe_calls": 1080,
+      "modified": 0,
+      "expert_width": 1280,
+      "reference_latent_shape": [
+        1,
+        1,
+        48,
+        1,
+        16,
+        28
+      ]
+    },
+    "sparse": {
+      "frames": 125,
+      "seconds": 10.0,
+      "audio_rms": 0.027181845077461117,
+      "moe_calls": 1080,
+      "modified": 90,
+      "expert_width": 256,
+      "reference_latent_shape": [
+        1,
+        1,
+        48,
+        1,
+        16,
+        28
+      ]
+    },
+    "dense_vs_sparse": {
+      "ssim": 0.529983,
+      "ssim_seconds_0_to_2": 0.46263647999999996,
+      "ssim_seconds_8_to_10": 0.5382654400000001,
+      "psnr": 17.423206
+    }
+  }
+}

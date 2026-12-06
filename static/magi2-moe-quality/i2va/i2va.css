@@ -1,0 +1,33 @@
+main.wrap {
+  max-width: 1200px;
+  padding-bottom: 3rem;
+}
+.intro { align-items: center; }
+.intro p { max-width: 46rem; }
+section {
+  border-top: 1px solid var(--edge);
+  padding: 1.5rem 0;
+  scroll-margin-top: 1rem;
+}
+section h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+section p, .guide { line-height: 1.7; }
+.guide { margin: 0 0 1rem; color: #c1c9bb; }
+.scene-heading, .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  align-items: baseline;
+}
+.scene-heading { justify-content: space-between; margin-bottom: .8rem; }
+.scene-heading span { color: var(--accent); font: .9rem var(--mono); }
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0c0e10;
+  border-radius: .5rem;
+}
+.observation, section p, .links { margin-top: .75rem; }
+.links a { color: #c2eb99; text-underline-offset: .23em; }
+.links a:hover { color: white; }
+caption { text-align: left; color: var(--muted); padding: 1rem 0 .6rem; font-size: .95rem; line-height: 1.55; white-space: normal; }
