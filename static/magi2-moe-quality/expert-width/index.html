@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131517">
+  <title>专家宽度与生成质量 · MAGI-2 Preview</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="width.css">
+</head>
+<body>
+  <header><div class="wrap mast"><span class="brand"><i class="brandmark" aria-hidden="true"></i> MAGI‑2 <small>PREVIEW</small></span><a href="../">路由实验 ↗</a></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>专家宽度与生成质量</h1><p>每个 token 仍选 Top‑6 专家。将专家中间维从 1280 减到 768，单卡 MoE 加速 1.43–1.45×，整条视频生成加速约 1.03×。</p></div>
+      <div class="hardware"><b>4 × B200</b><span>896 × 512 · 125 帧 · 30 步</span></div>
+    </div>
+    <p class="key">四宫格上排为原版和分层剪枝，下排为全层 6/10 和全层 6/10 加幅值补偿。播放使用原版音轨。</p>
+    <div class="films">
+      <figure>
+        <figcaption><h2>蜂鸟与紫花</h2><span>种子 45 · 10 秒</span></figcaption>
+        <video controls playsinline preload="metadata" width="896" height="592" aria-label="蜂鸟与紫花，四种专家宽度同步对比" poster="bird-poster.jpg" src="bird.mp4">请打开下方 MP4 观看。</video>
+        <div class="resources"><a href="bird.mp4">观看 MP4 ↗</a><a href="bird.jpg">第 1、5、9 秒同帧对比 ↗</a></div>
+      </figure>
+      <figure>
+        <figcaption><h2>雨中小提琴</h2><span>种子 44 · 10 秒</span></figcaption>
+        <video controls playsinline preload="metadata" width="896" height="592" aria-label="雨中小提琴，四种专家宽度同步对比" poster="violin-poster.jpg" src="violin.mp4">请打开下方 MP4 观看。</video>
+        <div class="resources"><a href="violin.mp4">观看 MP4 ↗</a><a href="violin.jpg">第 1、5、9 秒同帧对比 ↗</a></div>
+      </figure>
+    </div>
+    <section>
+      <h2>单卡 MoE 耗时</h2>
+      <div class="tablepan"><table>
+        <thead><tr><th scope="col">Tokens</th><th scope="col">原版 · 1280 维</th><th scope="col">剪枝 · 768 维</th><th scope="col">加速比</th></tr></thead>
+        <tbody><tr><th scope="row">4,096</th><td>0.2990 ms</td><td>0.2089 ms</td><td>1.43×</td></tr>
+        <tr><th scope="row">58,000</th><td>1.8145 ms</td><td>1.2513 ms</td><td>1.45×</td></tr></tbody>
+      </table></div>
+      <p class="note">一张 B200，BF16 FlashInfer，第 19 层权重，3 个本地 head，D=256，每个 head 有 256 个专家。每种形状交替计时 16 次取中位数，覆盖路由、专家计算和本地合并。跨卡 all-to-all 在计时范围外。此项使用随机输入和预先固定的 6 块权重测试维度缩减后的速度。<a href="moe-timing.json">原始计时 ↗</a></p>
+    </section>
+    <section>
+      <h2>完整视频生成</h2>
+      <div class="tablepan"><table>
+        <thead><tr><th scope="col">专家中间维方案</th><th scope="col">每条平均省时</th><th scope="col">蜂鸟 SSIM ↑</th><th scope="col">小提琴 SSIM ↑</th></tr></thead>
+        <tbody><tr><th scope="row">原版 10/10</th><td>基准</td><td>1.000</td><td>1.000</td></tr>
+        <tr><th scope="row">分层 8/9/10</th><td>0.16 s</td><td>0.739</td><td>0.775</td></tr>
+        <tr><th scope="row">全层 6/10</th><td>1.48–1.52 s</td><td>0.652</td><td>0.677</td></tr>
+        <tr><th scope="row">全层 6/10 加补偿</th><td>1.53 s</td><td>0.634</td><td>0.689</td></tr></tbody>
+      </table></div>
+      <p class="note">每块包含 128 个中间通道。分层方案在前、中、后各 12 个 MoE 层分别保留 8、9、10 块。通道排序与每个专家的补偿系数使用另外两条视频校准。表中省时取两个场景的平均，与同轮原版比较。两轮原版平均耗时为 47.34 和 48.10 秒。SSIM 衡量逐帧画面与同种子原版的相似度。</p>
+    </section>
+  </main>
+</body>
+</html>

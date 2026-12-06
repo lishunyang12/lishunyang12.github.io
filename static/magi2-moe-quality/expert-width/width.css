@@ -1,0 +1,15 @@
+.intro { align-items: center; }
+.intro p { max-width: 52rem; }
+.key { color: var(--muted); line-height: 1.7; margin: 0 0 1rem; }
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+figure { margin: 0; overflow: hidden; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
+figcaption, .resources { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .85rem 1rem; }
+figcaption h2 { font-size: 1.15rem; }
+figcaption span, .resources { font-size: .85rem; color: var(--muted); }
+video { display: block; width: 100%; height: auto; background: #08090b; }
+.resources { flex-wrap: wrap; }
+main a { color: var(--accent); text-underline-offset: .18em; }
+section { margin: 2rem 0; }
+section h2 { margin-bottom: .85rem; font-size: 1.35rem; }
+tbody th { background: transparent; color: var(--text); }
+@media (max-width: 800px) { .films { grid-template-columns: 1fr; } }
